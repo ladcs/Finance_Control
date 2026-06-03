@@ -1,14 +1,11 @@
-namespace Cashflow.Infrastructure.Persistence;
+namespace Cashflow.db;
 
-using System.ComponentModel.DataAnnotations;
 public class User
 {
     public int Id { get; set; }
 
-    [MaxLength(50)] 
     public string Name { get; set; } = null!;
 
-    [MaxLength(50)] 
     public string Email { get; set; } = null!;
 
     public DateTime CreatedAt { get; set; }

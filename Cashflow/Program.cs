@@ -1,5 +1,5 @@
 using Cashflow.Core.Config;
-using Cashflow.Infrastructure.Persistence;
+using Cashflow.db;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

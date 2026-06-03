@@ -1,18 +1,16 @@
-namespace Cashflow.Infrastructure.Persistence;
-
 using System.ComponentModel.DataAnnotations;
+
+namespace Cashflow.db;
 public class Operation
 {
     public int Id { get; set; }
-    public int userId { get; set; }
-    public int financialInstitutionId { get; set; }
+    public int UserId { get; set; }
+    public int FinancialInstitutionId { get; set; }
 
-    [MaxLength(100)] 
-    public string? externalId { get; set; } = null!;
-    public int operationType { get; set; }
-    [MaxLength(500)] 
+    public string? ExternalId { get; set; } = null!;
+    public int OperationType { get; set; }
     public string? Description { get; set; } = null!;
-    public DateTime operationDate { get; set; }
+    public DateTime OperationDate { get; set; }
     public DateTime CreatedAt { get; set; }
 
     public decimal Value { get; set; }

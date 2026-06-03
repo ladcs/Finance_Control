@@ -1,6 +1,6 @@
-namespace Cashflow.Infrastructure.Persistence;
-
 using System.ComponentModel.DataAnnotations;
+
+namespace Cashflow.db;
 public class FinancialInstitution
 {
     public int Id { get; set; }

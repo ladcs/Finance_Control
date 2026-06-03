@@ -50,14 +50,14 @@ namespace Cashflow.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    userId = table.Column<int>(type: "int", nullable: false),
-                    financialInstitutionId = table.Column<int>(type: "int", nullable: false),
-                    externalId = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    operationType = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<int>(type: "int", nullable: false),
+                    FinancialInstitutionId = table.Column<int>(type: "int", nullable: false),
+                    ExternalId = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    OperationType = table.Column<int>(type: "int", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    operationDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    OperationDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Value = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Value = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                     DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
@@ -65,28 +65,28 @@ namespace Cashflow.Migrations
                 {
                     table.PrimaryKey("PK_Operations", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Operations_FinancialInstitutions_financialInstitutionId",
-                        column: x => x.financialInstitutionId,
+                        name: "FK_Operations_FinancialInstitutions_FinancialInstitutionId",
+                        column: x => x.FinancialInstitutionId,
                         principalTable: "FinancialInstitutions",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Operations_Users_userId",
-                        column: x => x.userId,
+                        name: "FK_Operations_Users_UserId",
+                        column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Operations_financialInstitutionId",
+                name: "IX_Operations_FinancialInstitutionId",
                 table: "Operations",
-                column: "financialInstitutionId");
+                column: "FinancialInstitutionId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Operations_userId",
+                name: "IX_Operations_UserId",
                 table: "Operations",
-                column: "userId");
+                column: "UserId");
         }
 
         /// <inheritdoc />
